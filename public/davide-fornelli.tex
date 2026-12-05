@@ -53,58 +53,60 @@
   \small Bari, Italy $|$ UK/EU citizen
 \end{center}
 
+\begin{center}\small Building local-first products end to end. Looking for an early engineering role at a startup.\end{center}
+\vspace{-6pt}
+
 \section{Education}
 \resumeSubHeadingListStart
   \resumeSubheading
     {University of Bari Aldo Moro}{Bari, Italy}
-    {Bachelor's in Computer Science}{Sep 2024 -- Present}
+    {Bachelor's in Computer Science}{Sep 2024 -- Expected 2027}
 \resumeSubHeadingListEnd
 
 \section{Projects}
 \resumeSubHeadingListStart
   \resumeProjectHeading
-    {\textbf{\href{https://prune.win}{\underline{prune.win}}} $|$ \emph{SolidJS, TypeScript, Supabase, PostHog}}{Oct 2026 -- Present}
+    {\textbf{\href{https://prune.win}{\underline{prune.win}}} $|$ \emph{SolidJS, TypeScript, Supabase, PostHog, Playwright}}{Oct 2026 -- Present}
   \resumeItemListStart
-    \resumeItem{prune is a to-do list with \textbf{no sign-up}. You open it, type a task and press Enter. The list shows at once, even offline, and syncs in the background.}
-    \resumeItem{You can make a \textbf{shared space}, send its link and edit the list together in \textbf{real time}. Spaces also have folders and shared files.}
-    \resumeItem{\textbf{Do it for me}: for tasks like writing, lists, plans or research, an AI asks up to three quick questions, then does the task. You can also connect your own \textbf{AI agents} to your tasks over \textbf{MCP}.}
-    \resumeItem{It is fast: one 31 KB script, and the list shows before any network call. I test it with \textbf{Playwright} and track use with \textbf{PostHog}.}
-    \resumeItem{It started as a day planner. In 30 days it got \textbf{1,637 visitors} and \textbf{65 accounts}, and I raised finished sign-ups from \textbf{31\% to 96\%}. Then I rebuilt it as this simpler list. \href{https://fornelli.dev/prune/}{\underline{Build log}}}
+    \resumeItem{Built and launched a task app alone. First 30 days: \textbf{1,637 visitors}, \textbf{65 accounts}. Used PostHog funnels to find where people dropped out of sign-up and raised completion from \textbf{31\% to 96\%}.}
+    \resumeItem{Used the data to pivot from a day planner to a simpler list with \textbf{no sign-up}. \href{https://fornelli.dev/prune/}{\underline{Build log}}}
+    \resumeItem{\textbf{Local-first}: the list renders before any network call, works offline and syncs to Postgres in the background. Shared spaces edit together in \textbf{real time} (Supabase Realtime), with folders and files.}
+    \resumeItem{Built an \textbf{MCP server} with \textbf{OAuth} so users connect their own AI agents to their tasks, and an LLM helper that asks up to three questions, then does the task.}
   \resumeItemListEnd
   \resumeProjectHeading
-    {\textbf{Junction 2026 Hackathon} $|$ \emph{React, TypeScript, ElevenLabs}}{Nov 2026}
+    {\textbf{Walter, Junction 2026 Hackathon} $|$ \emph{React, TypeScript, ElevenLabs}}{Nov 2026}
   \resumeItemListStart
-    \resumeItem{I built \textbf{Walter} for the S-Pankki challenge. Walter helps people with their money. You can chat or talk to it about what you spend.}
-    \resumeItem{An \textbf{LLM} answers by calling tools that do the math on your own bank data. The money rules are plain code, not AI. It also compares you with Statistics Finland data. \href{https://github.com/ddavidefornelli/junction-2026}{\underline{GitHub}}}
+    \resumeItem{Voice and chat money coach for the S-Pankki challenge. The LLM uses \textbf{tool calling} to run deterministic finance code over the user's own transactions, so it never makes up the numbers.}
+    \resumeItem{Benchmarks spending against Statistics Finland open data. \href{https://github.com/ddavidefornelli/junction-2026}{\underline{GitHub}}}
   \resumeItemListEnd
   \resumeProjectHeading
-    {\textbf{AI Tetris Player} $|$ \emph{TypeScript, React, Jev API}}{Oct 2026}
+    {\textbf{Blockshift, Tetris with an AI player} $|$ \emph{TypeScript, React}}{Oct 2026}
   \resumeItemListStart
-    \resumeItem{I built a Tetris game with an \textbf{AI mode}. When you turn it on, the Jev AI tries to play. \href{https://github.com/ddavidefornelli/jev-tetris}{\underline{GitHub}}}
-    \resumeItem{My code finds every spot a piece can land and scores each one. Jev picks from the best few. Tests check the game and the planner.}
+    \resumeItem{Wrote a planner that finds every reachable landing (SRS rotations), scores each board on holes, height and wells, and looks one piece ahead, including hold.}
+    \resumeItem{An LLM (Jev, by TypeSafe) only picks from the planner's shortlist, so every move is valid and the AI never loops. \href{https://github.com/ddavidefornelli/jev-tetris}{\underline{GitHub}}}
   \resumeItemListEnd
 \resumeSubHeadingListEnd
 
-\section{Work Experience}
+\section{Experience}
 \resumeSubHeadingListStart
   \resumeSubheading
-    {Application Management Services (AMS) Team}{Apr 2026 -- Present}
-    {Deloitte}{Bari, IT}
+    {Deloitte}{Apr 2026 -- Dec 2026}
+    {Salesforce Application Management Services (AMS)}{Bari, Italy}
   \resumeItemListStart
-    \resumeItem{I support customer systems used by public sector groups. I do \textbf{software testing}, find and report bugs, and help keep the systems running.}
-    \resumeItem{I use APIs to check that \textbf{systems talk to each other} the right way. I test endpoints and read requests and responses to find data problems.}
-    \resumeItem{I use \textbf{SQL} to check records, spot odd data and find the cause of issues.}
+    \resumeItem{Supported \textbf{Salesforce} systems for public sector clients: managed users and set up case queues.}
+    \resumeItem{Found the cause of bugs by reading the org's code and querying records with \textbf{SOQL}.}
+    \resumeItem{Sent test cases through the \textbf{REST API} with \textbf{Postman} and ran \textbf{regression tests} (NRT) before releases.}
   \resumeItemListEnd
 \resumeSubHeadingListEnd
 
-\section{AI Proficiency}
+\section{Skills}
 \resumeSubHeadingListStart
   \small{\item{
-    I build with \textbf{AI coding agents}. I work in three steps: \\
-    \textbf{1. Look at the data}{: I use PostHog and SQL to find where most users drop off.} \\
-    \textbf{2. Find ideas}{: I think of ways to fix that spot. I pick the one that should help the most.} \\
-    \textbf{3. Ship one feature at a time}{: I build it, ship it and check the numbers. Then I start the next one. If I ship many things at once, I can't tell which one worked.} \\
-    \textbf{Picking what to build} is the main skill. Agents make building fast, so the hard part is choosing.
+    \textbf{Languages}{: TypeScript, JavaScript, SQL, SOQL, C} \\
+    \textbf{Frontend}{: SolidJS, React, Vite, HTML/CSS} \\
+    \textbf{Backend}{: Supabase (Postgres, Auth, Realtime, Edge Functions), REST APIs, OAuth, MCP} \\
+    \textbf{AI}{: LLM tool calling, AI coding agents, OpenRouter, ElevenLabs} \\
+    \textbf{Tools}{: Salesforce, Postman, Playwright, PostHog, Git, Linux}
   }}
 \resumeSubHeadingListEnd
 \end{document}
