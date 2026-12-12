@@ -1,10 +1,8 @@
 {
   "name": "davide-fornelli-site",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "cv": "node scripts/generate-cv.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
@@ -13,7 +11,9 @@
     "vite": "^8.0.3"
   },
   "dependencies": {
-    "@studio-freight/lenis": "^1.0.42",
-    "@vercel/analytics": "^2.0.1"
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
+    "@vercel/analytics": "^2.0.1",
+    "three": "^0.187.0"
   }
 }

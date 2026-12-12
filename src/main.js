@@ -1,66 +1,66 @@
+import "@fontsource-variable/public-sans";
 import "./style.css";
-import { initAnalytics } from "./lib/engagement.js";
-import { projectCollection } from "./data/portfolio-data.js";
-import "./components/portfolio-card.js";
-import "./components/portrait-cube.js";
+import { inject } from "@vercel/analytics";
+import { books, projects, work, education, links } from "./data.js";
 
-const introDescriptionLead = document.querySelector(".intro__description-lead");
+inject();
 
-if (introDescriptionLead) {
-  const age = new Date().getFullYear() - 2005;
-  introDescriptionLead.textContent = `Hi, I'm ${age} and love building things.`;
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n[k] = v;
+  n.append(...kids.filter((k) => k != null && k !== false));
+  return n;
 }
 
-initAnalytics();
-
-document.documentElement.classList.add("lenis", "lenis-smooth");
-
-let lenis;
-
-async function initLenis() {
-  const Lenis = (await import("@studio-freight/lenis")).default;
-  lenis = new Lenis();
-
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-
-  requestAnimationFrame(raf);
+// "Name, detail" on the left, an optional aside on the right.
+function row(name, detail, aside, href) {
+  const external = href && !href.startsWith("mailto:") && !href.startsWith("/");
+  const label = href
+    ? el("a", { href, ...(external && { target: "_blank", rel: "noopener noreferrer" }) }, name)
+    : el("span", {}, name);
+  return el(
+    "li",
+    { className: "row" },
+    el("span", { className: "row__main" }, label, detail && el("span", { className: "row__comma" }, ", "), detail && el("span", { className: "row__detail" }, detail)),
+    aside && el("span", { className: "row__aside" }, aside),
+  );
 }
 
-initLenis();
-
-console.log(`████████▄     ▄████████  ▄█    █▄   ▄█  ████████▄     ▄████████         ▄████████  ▄██████▄     ▄████████ ███▄▄▄▄      ▄████████  ▄█        ▄█        ▄█  `);
-console.log(`███   ▀███   ███    ███ ███    ███ ███  ███   ▀███   ███    ███        ███    ███ ███    ███   ███    ███ ███▀▀▀██▄   ███    ███ ███       ███       ███  `);
-console.log(`███    ███   ███    ███ ███    ███ ███▌ ███    ███   ███    █▀         ███    █▀  ███    ███   ███    ███ ███   ███   ███    █▀  ███       ███       ███▌ `);
-console.log(`███    ███   ███    ███ ███    ███ ███▌ ███    ███  ▄███▄▄▄           ▄███▄▄▄     ███    ███  ▄███▄▄▄▄██▀ ███   ███  ▄███▄▄▄     ███       ███       ███▌ `);
-console.log(`███    ███ ▀███████████ ███    ███ ███▌ ███    ███ ▀▀███▀▀▀          ▀▀███▀▀▀     ███    ███ ▀▀███▀▀▀▀▀   ███   ███ ▀▀███▀▀▀     ███       ███       ███▌ `);
-console.log(`███    ███   ███    ███ ███    ███ ███  ███    ███   ███    █▄         ███        ███    ███ ▀███████████ ███   ███   ███    █▄  ███       ███       ███  `);
-console.log(`███   ▄███   ███    ███ ███    ███ ███  ███   ▄███   ███    ███        ███        ███    ███   ███    ███ ███   ███   ███    ███ ███▌    ▄ ███▌    ▄ ███  `);
-console.log(`████████▀    ███    █▀   ▀██████▀  █▀   ████████▀    ██████████        ███         ▀██████▀    ███    ███  ▀█   █▀    ██████████ █████▄▄██ █████▄▄██ █▀   `);
-console.log(`                                                                                               ███    ███                        ▀         ▀              `);
-const cardsRoot = document.querySelector("#portfolio-cards");
-
-const cards = [
-  ...projectCollection.map((project) => ({
-    title: project.title,
-    description: project.description,
-    href: project.href,
-    target: project.href ? "_blank" : undefined,
-    rel: project.href ? "noopener noreferrer" : undefined,
-    extraLink: project.extraLink,
-  })),
-];
-
-if (cardsRoot) {
-  const fragment = document.createDocumentFragment();
-
-  cards.forEach((card) => {
-    const cardElement = document.createElement("portfolio-card");
-    cardElement.cardData = card;
-    fragment.append(cardElement);
-  });
-
-  cardsRoot.replaceChildren(fragment);
+function section(title, rows, extra) {
+  return el(
+    "section",
+    { className: "section" },
+    el("h2", {}, title),
+    el("div", {}, el("ul", { className: "rows" }, ...rows), extra),
+  );
 }
+
+// Books: the first few, the rest behind a toggle.
+const SHOWN = 6;
+const reading = books.flatMap(({ list }) => list.map(([title, author]) => row(title, author)));
+const more = reading.length > SHOWN && el(
+  "details",
+  { className: "more" },
+  el("summary", {}, `${reading.length - SHOWN} more`),
+  el("ul", { className: "rows" }, ...reading.slice(SHOWN)),
+);
+
+document.querySelector("#sections").append(
+  section("Work", work.map(([place, role, years, href]) => row(place, role, years, href))),
+  section("Study", education.map(([place, what, years, href]) => row(place, what, years, href))),
+  section("Software", projects.map(([name, about, href]) => row(name, about, null, href))),
+  section("Reading", reading.slice(0, SHOWN), more),
+  section("Find me", links.map(([label, shown, href]) => row(label, shown, null, href))),
+);
+
+// ── theme ────────────────────────────────────────────────────────
+
+const root = document.documentElement;
+const toggle = document.querySelector(".theme");
+const label = () => toggle.setAttribute("aria-label", `Switch to ${root.dataset.theme === "dark" ? "light" : "dark"} mode`);
+label();
+toggle.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", root.dataset.theme);
+  label();
+});
