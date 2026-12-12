@@ -1,112 +1,98 @@
-% Adapted from Jake Gutierrez's Jake Ryan resume template (MIT).
-% https://github.com/jakegut/resume
-\documentclass[letterpaper,11pt]{article}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage[usenames,dvipsnames]{color}
+% Davide Fornelli, résumé. Same look as fornelli.io:
+% Libre Baskerville, black on white, no bold.
+% Build: tectonic cv/davide-fornelli.tex && cp cv/davide-fornelli.pdf public/
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=2.2cm,top=1.8cm,bottom=1.5cm]{geometry}
+\usepackage{librebaskerville}
 \usepackage{enumitem}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-\urlstyle{same}
-\raggedbottom
+
+\pagestyle{empty}
 \raggedright
-\setlength{\tabcolsep}{0in}
-\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
-\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-    \textbf{#1} & #2 \\
-    \textit{\small#3} & \textit{\small#4} \\
-  \end{tabular*}\vspace{-7pt}
-}
-\newcommand{\resumeProjectHeading}[2]{
-  \item
-  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-    \small#1 & #2 \\
-  \end{tabular*}\vspace{-7pt}
-}
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in,label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-\hypersetup{pdftitle={Davide Fornelli - Resume},pdfauthor={Davide Fornelli}}
+\setlength{\parindent}{0pt}
+\linespread{1.22}
+
+\hypersetup{pdftitle={Davide Fornelli, résumé}, pdfauthor={Davide Fornelli}}
+
+% a link, underlined like on the site
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
+
+% section heading: larger, with a hairline under it to divide the page
+\newcommand{\heading}[1]{%
+  \vspace{10pt}{\large #1}\par
+  \vspace{4pt}{\color{black!35}\hrule height 0.4pt}
+  \vspace{9pt}}
+
+% entry: title left, date right; then what it is; then the tools, in italics
+\newcommand{\entry}[4]{%
+  {#1}\hfill{\small #2}\par
+  \vspace{2pt}
+  {\small #3}\par
+  \ifx&#4&\else{\small\itshape #4}\par\fi
+  \vspace{4pt}}
+
+% points under an entry
+\newenvironment{points}
+  {\begin{itemize}[leftmargin=1em, label={--}, itemsep=3pt, topsep=2pt, parsep=0pt]\small}
+  {\end{itemize}\vspace{12pt}}
+
 \begin{document}
-\begin{center}
-  \textbf{\Huge\scshape Davide Fornelli} \\ \vspace{1pt}
-  \small +39 324 580 7224 $|$
-  \href{mailto:fornelli.dv@gmail.com}{\underline{fornelli.dv@gmail.com}} $|$
-  \href{https://fornelli.dev}{\underline{fornelli.dev}} $|$
-  \href{https://github.com/ddavidefornelli}{\underline{github.com/ddavidefornelli}} \\ \vspace{2pt}
-  \small Bari, Italy $|$ UK/EU citizen
-\end{center}
 
-\begin{center}\small Building local-first products end to end. Looking for an early engineering role at a startup.\end{center}
-\vspace{-6pt}
+% header: name, where I am, then how to reach me
+{\fontsize{30}{34}\selectfont Davide Fornelli}\par
+\vspace{10pt}
+{\small
+Bari, Italy\quad UK/EU citizen\par
+\vspace{3pt}
+\href{mailto:fornelli.dv@gmail.com}{fornelli.dv@gmail.com}\quad
+\href{tel:+393245807224}{+39 324 580 7224}\quad
+\href{https://fornelli.io}{fornelli.io}\quad
+\href{https://github.com/ddavidefornelli}{github.com/ddavidefornelli}\par}
 
-\section{Education}
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {University of Bari Aldo Moro}{Bari, Italy}
-    {Bachelor's in Computer Science}{Sep 2024 -- Expected 2027}
-\resumeSubHeadingListEnd
+\vspace{12pt}
 
-\section{Projects}
-\resumeSubHeadingListStart
-  \resumeProjectHeading
-    {\textbf{\href{https://prune.win}{\underline{prune.win}}} $|$ \emph{SolidJS, TypeScript, Supabase, PostHog, Playwright}}{Oct 2026 -- Present}
-  \resumeItemListStart
-    \resumeItem{Built and launched a task app alone. First 30 days: \textbf{1,637 visitors}, \textbf{65 accounts}. Used PostHog funnels to find where people dropped out of sign-up and raised completion from \textbf{31\% to 96\%}.}
-    \resumeItem{Used the data to pivot from a day planner to a simpler list with \textbf{no sign-up}. \href{https://fornelli.dev/prune/}{\underline{Build log}}}
-    \resumeItem{\textbf{Local-first}: the list renders before any network call, works offline and syncs to Postgres in the background. Shared spaces edit together in \textbf{real time} (Supabase Realtime), with folders and files.}
-    \resumeItem{Built an \textbf{MCP server} with \textbf{OAuth} so users connect their own AI agents to their tasks, and an LLM helper that asks up to three questions, then does the task.}
-  \resumeItemListEnd
-  \resumeProjectHeading
-    {\textbf{Walter, Junction 2026 Hackathon} $|$ \emph{React, TypeScript, ElevenLabs}}{Nov 2026}
-  \resumeItemListStart
-    \resumeItem{Voice and chat money coach for the S-Pankki challenge. The LLM uses \textbf{tool calling} to run deterministic finance code over the user's own transactions, so it never makes up the numbers.}
-    \resumeItem{Benchmarks spending against Statistics Finland open data. \href{https://github.com/ddavidefornelli/junction-2026}{\underline{GitHub}}}
-  \resumeItemListEnd
-  \resumeProjectHeading
-    {\textbf{Blockshift, Tetris with an AI player} $|$ \emph{TypeScript, React}}{Oct 2026}
-  \resumeItemListStart
-    \resumeItem{Wrote a planner that finds every reachable landing (SRS rotations), scores each board on holes, height and wells, and looks one piece ahead, including hold.}
-    \resumeItem{An LLM (Jev, by TypeSafe) only picks from the planner's shortlist, so every move is valid and the AI never loops. \href{https://github.com/ddavidefornelli/jev-tetris}{\underline{GitHub}}}
-  \resumeItemListEnd
-\resumeSubHeadingListEnd
+\heading{Education}
 
-\section{Experience}
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {Deloitte}{Apr 2026 -- Dec 2026}
-    {Full Stack Developer, Salesforce Application Management Services (AMS)}{Bari, Italy}
-  \resumeItemListStart
-    \resumeItem{Supported \textbf{Salesforce} systems for public sector clients: managed users and set up case queues.}
-    \resumeItem{Found the cause of bugs by reading the org's code and querying records with \textbf{SOQL}.}
-    \resumeItem{Sent test cases through the \textbf{REST API} with \textbf{Postman} and ran \textbf{regression tests} (NRT) before releases.}
-  \resumeItemListEnd
-\resumeSubHeadingListEnd
+University of Bari, BSc Computer Science\hfill{\small Sep 2024 -- Jul 2027, expected}\par\vspace{12pt}
 
-\section{Skills}
-\resumeSubHeadingListStart
-  \small{\item{
-    \textbf{Languages}{: TypeScript, JavaScript, SQL, SOQL, C} \\
-    \textbf{Frontend}{: SolidJS, React, Vite, HTML/CSS} \\
-    \textbf{Backend}{: Supabase (Postgres, Auth, Realtime, Edge Functions), REST APIs, OAuth, MCP} \\
-    \textbf{AI}{: LLM tool calling, AI coding agents, OpenRouter, ElevenLabs} \\
-    \textbf{Tools}{: Salesforce, Postman, Playwright, PostHog, Git, Linux}
-  }}
-\resumeSubHeadingListEnd
+\heading{Experience}
+
+\entry{Deloitte, Full Stack Developer}{Apr -- Dec 2026}{Salesforce support for public sector clients, Bari.}{}
+\begin{points}
+  \item Traced bugs by reading the org's code and querying records with SOQL.
+  \item Tested the REST API with Postman and ran regression tests before each release.
+  \item Managed users and set up case queues.
+\end{points}
+
+\heading{Projects}
+
+\entry{\link{https://prune.win}{prune.win}}{Oct 2026 -- now}{A to-do list I built and launched alone, then simplified based on how people used it.}{SolidJS, TypeScript, Supabase, PostHog, Playwright}
+\begin{points}
+  \item 1,637 visitors and 65 accounts in the first 30 days.
+  \item Raised sign-up completion from 31\% to 96\% after finding the drop-off in PostHog.
+  \item Works offline and syncs to Postgres. Shared lists update live.
+  \item MCP server with OAuth, so people can connect their own AI agents.
+\end{points}
+
+\entry{Walter, Junction 2026 hackathon}{Nov 2026}{A money coach you can talk to, for the S-Pankki challenge.}{React, TypeScript, ElevenLabs}
+\begin{points}
+  \item The AI runs plain finance code on your real transactions, so it never makes up a number.
+\end{points}
+
+\entry{Blockshift}{Oct 2026}{Tetris with an AI player that never makes an illegal move.}{TypeScript, React}
+\begin{points}
+  \item A planner finds every reachable landing; an LLM picks only from its shortlist.
+\end{points}
+
+\heading{Skills}
+
+{\small
+\begin{tabular}{@{}l@{\hspace{1.5em}}l@{}}
+\itshape Languages & TypeScript, JavaScript, SQL, C \\[3pt]
+\itshape Frontend  & React, SolidJS, Vite, HTML, CSS \\[3pt]
+\itshape Backend   & Supabase (Postgres, Auth, Realtime), REST, OAuth, MCP \\[3pt]
+\itshape Tools     & Git, Linux, Playwright, PostHog, Salesforce, Postman \\
+\end{tabular}\par}
+
 \end{document}
