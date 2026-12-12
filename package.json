@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.3.1",
     "@fontsource/bagel-fat-one": "^5.3.1",
+    "@fontsource/libre-baskerville": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
     "three": "^0.187.0"
   }

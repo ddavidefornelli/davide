@@ -3,55 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Davide Fornelli. Computer science student in Bari, building small products end to end." />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Davide Fornelli. Computer science student in Bari and full stack developer. Open to work." />
+    <meta name="color-scheme" content="light" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8C%8A%3C/text%3E%3C/svg%3E"
     />
-    <script>
-      // set the theme before paint, so there's no flash
-      document.documentElement.dataset.theme =
-        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    </script>
     <script type="module" src="/src/main.js"></script>
     <title>Davide Fornelli</title>
   </head>
   <body>
-    <!-- rough edges for the highlighter marks -->
-    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-      <filter id="marker">
-        <feTurbulence type="fractalNoise" baseFrequency="0.09 0.5" numOctaves="2" seed="3" />
-        <feDisplacementMap in="SourceGraphic" scale="5" />
-      </filter>
-    </svg>
-
     <main class="page">
-      <header class="top">
+      <figure class="art">
+        <img src="/painting.jpg" width="900" height="1202" alt="A painting by Fernand Léger: bright interlocking circles and pipes in red, blue, yellow and white." />
+        <figcaption>Fernand Léger, 1918–19</figcaption>
+      </figure>
+
+      <div class="text">
         <h1>Davide Fornelli</h1>
-        <button class="theme" type="button" aria-label="Switch to dark mode">
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" /></svg>
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" /></svg>
-        </button>
-      </header>
 
-      <section class="intro">
-        <p>
-          Ciao. I'm a computer science student at the
-          <a class="mark" href="https://www.uniba.it" target="_blank" rel="noopener noreferrer">University of Bari</a>,
-          building small products end to end, on my own.
+        <p class="about">
+          Computer science student at the University of Bari. Former full stack developer at
+          Deloitte.
+          I've built small products end to end, like
+          <a href="https://prune.win" target="_blank" rel="noopener noreferrer">prune</a>,
+          a to-do list 2,000 people tried.
         </p>
-        <p>Most of my work comes down to shipping something early, watching what people actually do with it, and cutting what they don't use.</p>
-        <p>
-          This year I supported Salesforce systems for public sector clients at
-          <a class="mark" href="https://www.deloitte.com/it" target="_blank" rel="noopener noreferrer">Deloitte</a>.
-          On the side I built <a class="mark" href="https://prune.win" target="_blank" rel="noopener noreferrer">prune</a>,
-          a to-do list 2,000 people tried, and a money coach you can talk to at
-          <a class="mark" href="https://github.com/ddavidefornelli/junction-2026" target="_blank" rel="noopener noreferrer">Junction</a>.
-        </p>
-      </section>
 
-      <div class="sections" id="sections"></div>
+        <p class="ran" hidden>I ran <span class="km"></span> kilometers this year.</p>
+
+        <div class="actions">
+          <a class="cta" href="mailto:fornelli.dv@gmail.com">Email me</a>
+          <a class="secondary" href="/davide-fornelli.pdf">Read my résumé →</a>
+        </div>
+
+        <nav class="social" aria-label="Elsewhere">
+          <a href="https://github.com/ddavidefornelli" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+          </a>
+        </nav>
+      </div>
     </main>
   </body>
 </html>
