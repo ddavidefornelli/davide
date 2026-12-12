@@ -27,7 +27,6 @@ body {
 
 .art { order: 2; max-width: 20rem; }
 .art img { display: block; width: 100%; height: auto; }
-.art figcaption { margin-top: 0.5rem; font-size: 0.8125rem; font-style: italic; }
 
 h1 { font-size: 2.25rem; font-weight: 400; line-height: 1.1; margin-bottom: 1rem; }
 
@@ -52,5 +51,54 @@ a:hover { opacity: 0.6; }
 .social { display: flex; gap: 1.25rem; margin-top: 2.5rem; }
 .social a { display: block; }
 .social svg { display: block; width: 20px; height: 20px; fill: #000; }
+
+/* ── phones: the whole painting on top, big thumb-sized buttons ── */
+
+@media (max-width: 799px) {
+  /* Rubin on a phone: name and icons along the top edge, the painting as
+     the hero, the action at the bottom under the thumb. One screen. */
+  .page {
+    width: 100%;
+    height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas:
+      "name   social"
+      "art    art"
+      "about  about"
+      "ran    ran"
+      "actions actions";
+    gap: 0;
+    padding: 1rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  .text { display: contents; }
+
+  h1 { grid-area: name; align-self: center; font-size: 1.25rem; margin: 0; }
+
+  .social { grid-area: social; align-self: center; margin: 0 -11px 0 0; gap: 0; }
+  .social a { display: grid; place-items: center; width: 40px; height: 44px; }
+  .social svg { width: 20px; height: 20px; }
+
+  .art { grid-area: art; max-width: none; min-height: 0; margin: 1.25rem 0; }
+  .art img { width: 100%; height: 100%; object-fit: contain; }
+
+  .about { grid-area: about; font-size: 0.875rem; margin: 0 0 0.75rem; }
+  .ran { grid-area: ran; font-size: 0.875rem; margin: 0 0 1.25rem; }
+
+  /* one row: Email me is the solid button, nearest the thumb */
+  .actions { grid-area: actions; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .cta, .secondary {
+    display: block;
+    padding: 0.95rem 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #000;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+  .cta { order: 2; }
+}
 
 :focus-visible { outline: 2px solid #000; outline-offset: 3px; }
