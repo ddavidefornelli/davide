@@ -1,234 +1,63 @@
+/* One narrow column of plain text, centred. Libre Baskerville, one size.
+   Importance is shown by two tones: black for what a reader needs first,
+   grey for labels and the detail behind it. */
+
+:root { --ink: #000; --soft: #777; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Wide screens: the landing screen ends above the fold so the projects start
-   at 85% of the window height: proof there is more below. (Phones go page
-   by page instead; see the phone rules.) */
-:root { --work-top: 3rem; --peek-at: 85svh; --peek: calc(var(--peek-at) - var(--work-top)); }
-
-html { background: #f0eee6; color: #000; -webkit-text-size-adjust: 100%; }
+html { background: #fff; color: var(--ink); -webkit-text-size-adjust: 100%; }
 
 body {
   font-family: "Libre Baskerville", Baskerville, Georgia, serif;
-  font-size: 1rem;
+  font-size: 14px;
   line-height: 1.6;
+  padding: 32px;
 }
 
-.page {
-  min-height: var(--peek);
-  width: min(60rem, calc(100% - 3rem));
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  gap: 2.5rem;
-  padding: 3rem 0;
+header, main { max-width: 440px; margin-inline: auto; }
+
+header { margin-bottom: 32px; }
+h1, h2, h3 { font: inherit; }
+
+.muted { color: var(--soft); }
+
+a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:hover { color: var(--soft); }
+
+/* "Open to work", with a green dot */
+.available { color: var(--ink); }
+.available::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 1px 0;
+  border-radius: 50%;
+  background: #1a9e4b;
+  vertical-align: middle;
 }
 
-@media (min-width: 800px) {
-  .page { grid-template-columns: minmax(0, 1fr) 20rem; align-items: center; gap: 4rem; }
+.lead { margin-bottom: 24px; }
+
+/* grey labels on the left, facts on the right */
+.facts { display: grid; grid-template-columns: 72px 1fr; gap: 4px 16px; }
+.facts dt { color: var(--soft); }
+
+section { margin-top: 48px; }
+h2 { margin-bottom: 16px; }
+
+.experiment { margin-bottom: 32px; }
+.experiment h3 { margin-bottom: 4px; }
+.experiment p { margin-bottom: 8px; }
+/* what I did: the detail, in grey */
+.experiment .detail { color: var(--soft); }
+/* the numbers, on one line */
+.funnel { font-variant-numeric: tabular-nums; font-weight: 500; }
+.funnel .sep { color: var(--soft); font-weight: 400; }
+
+@media (max-width: 480px) {
+  body { padding: 24px; }
 }
 
-.text { max-width: 34rem; }
-
-.art { order: 2; max-width: 20rem; }
-.art img { display: block; width: 100%; height: auto; }
-
-h1 { font-size: 2.25rem; font-weight: 400; line-height: 1.1; margin-bottom: 1rem; }
-
-.about { margin-bottom: 2rem; }
-.ran { margin: -1rem 0 2rem; }
-
-a { color: #000; }
-
-.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
-
-.email a { text-decoration: none; }
-
-a:hover { opacity: 0.6; }
-
-.social { display: flex; gap: 1.25rem; margin-top: 2.5rem; }
-.social a { display: block; }
-.social svg { display: block; width: 20px; height: 20px; fill: #000; }
-
-/* ── phones: one thing a screen, text before pictures, snapping page by page:
-      1 the introduction, 2 the painting, 3 the projects, 4 the waves,
-      5 the books and the form ── */
-
-@media (max-width: 799px) {
-  html { scroll-snap-type: y mandatory; }
-
-  .page {
-    width: 100%;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding: 0 1.5rem;
-  }
-
-  /* page 1: the text column as on wide screens (name, paragraph, contact,
-     résumé, icons) in the middle of the screen */
-  .text {
-    order: 1;
-    max-width: none;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2rem 0 calc(2rem + env(safe-area-inset-bottom));
-    scroll-snap-align: start;
-  }
-  h1 { font-size: 2rem; }
-
-  /* page 2: the whole painting, as large as the screen allows */
-  .art {
-    order: 2;
-    max-width: none;
-    height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem 0;
-    scroll-snap-align: start;
-  }
-  .art img { width: 100%; height: 100%; object-fit: contain; }
-}
-
-/* ── below the landing screen: the waves and the selected projects ── */
-
-.work {
-  width: min(60rem, calc(100% - 3rem));
-  margin-inline: auto;
-  padding: var(--work-top) 0 0;
-}
-.work h2 { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
-/* the screen above's two columns, mirrored: the waves (as wide as the
-   painting) start on the text's left edge, the cards end on the painting's
-   right edge; top and bottom edges level */
-.work-grid { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 4rem; }
-/* the entries spread down the column: the first under the heading, the last
-   ending level with the bottom of the waves */
-.picks { display: flex; flex-direction: column; }
-.projects { flex: 1; list-style: none; display: grid; align-content: space-between; gap: 1.5rem; }
-/* the waves fill their column, as tall as the three cards beside them;
-   on phones they come first, above the cards */
-.waves { position: relative; min-height: 20rem; }
-.waves canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.projects li { display: flex; }
-/* no boxes, no hover: printed entries on the page. The name is underlined,
-   like every other link, so it still reads as one. */
-.card {
-  flex: 1;
-  display: block;
-  text-decoration: none;
-}
-a.card:hover { opacity: 1; }
-.card h3 { font-size: 1rem; font-weight: 400; margin-bottom: 0.35rem; }
-a.card h3 { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
-.card p { font-size: 0.875rem; }
-
-@media (max-width: 799px) {
-  .work { padding: 0; }
-  .work .work-grid { display: flex; flex-direction: column; gap: 0; }
-
-  /* page 3: the three projects, in the middle of the screen */
-  .picks { order: 1; min-height: 100svh; justify-content: center; padding: 2rem 0; scroll-snap-align: start; }
-  .projects { flex: none; gap: 1.5rem; }
-
-  /* page 4: the waves, edge to edge, the whole screen */
-  .waves { order: 2; min-height: 0; height: 100svh; margin-inline: -1.5rem; scroll-snap-align: start; }
-}
-
-/* ── books read this year, and a one-field form to suggest the next ── */
-
-/* --section-gap is set by main.js to the space between the intro and the
-   projects, so the books sit the same distance below the projects */
-.books {
-  width: min(60rem, calc(100% - 3rem));
-  margin-inline: auto;
-  padding: var(--section-gap, 8rem) 0 6rem;
-}
-.books h2,
-.suggest label { display: block; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
-
-/* the first screen's columns again: the list in the wide column under the
-   intro, the form in the narrow one under the painting */
-.books .work-grid { grid-template-columns: minmax(0, 1fr) 20rem; }
-
-/* two columns of titles, author under each */
-.booklist { list-style: none; columns: 2; column-gap: 2.5rem; font-size: 0.875rem; }
-.booklist li { break-inside: avoid; margin-bottom: 0.9rem; }
-.booklist .title { display: block; }
-.booklist .author { display: block; font-size: 0.75rem; opacity: 0.6; }
-
-/* the form: a line to write on and a word to press, nothing else */
-.suggest { align-self: start; }
-.suggest input {
-  display: block;
-  width: 100%;
-  font: inherit;
-  font-size: 0.875rem;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #222;
-  border-radius: 0;
-  padding: 0.4rem 0;
-}
-.suggest input:focus { outline: none; border-bottom-width: 2px; padding-bottom: calc(0.4rem - 1px); }
-.suggest button {
-  margin-top: 1rem;
-  font: inherit;
-  font-size: 0.875rem;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: 1px;
-}
-.suggest button:hover { opacity: 0.6; }
-.suggest button:disabled { opacity: 0.4; cursor: default; }
-/* "Show all" for the book list: phones only */
-.more { display: none; }
-
-.suggest .status { margin-top: 0.75rem; font-size: 0.75rem; min-height: 1.2em; }
-.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-
-@media (max-width: 799px) {
-  /* phones: a fixed 4rem between projects and books, the first eight books
-     with a way to open the rest, then the form as its own block */
-  /* page 5: the books, then the form; taller than the screen once the full
-     list is open, and scrolls on from there */
-  .books {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 3rem 0 calc(3rem + env(safe-area-inset-bottom));
-    scroll-snap-align: start;
-  }
-  .books .work-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
-  .booklist { columns: 1; }
-  .booklist li { margin-bottom: 0.75rem; }
-  .booklist:not(.open) li:nth-child(n + 9) { display: none; }
-  .more {
-    display: block;
-    margin-top: 0.25rem;
-    font: inherit;
-    font-size: 0.875rem;
-    color: inherit;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-    text-decoration-thickness: 1px;
-  }
-  .suggest input { font-size: 1rem; } /* 16px stops iOS zooming in on focus */
-}
-
-:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
