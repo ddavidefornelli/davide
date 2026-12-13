@@ -38,6 +38,10 @@ export const books = [
   },
 ];
 
+// Where book suggestions go: the ID of your form at formspree.io
+// (the part after /f/ in its endpoint, like "xyzabcd").
+export const formspree = "maejoeka";
+
 // Runs, newest first. { date: "YYYY-MM-DD", km: number, time: "h:mm:ss", note: "" }
 // e.g. { date: "2026-12-07", km: 10.2, time: "52:10", note: "easy, sea front" },
 export const runs = [];

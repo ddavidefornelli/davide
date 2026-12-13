@@ -56,5 +56,22 @@
         </div>
       </div>
     </section>
+
+    <section class="books">
+      <div class="work-grid">
+        <div class="shelf">
+          <h2>Books I&rsquo;ve read in <span class="books-year"></span></h2>
+          <ol class="booklist"></ol>
+          <button class="more" type="button" aria-expanded="false"></button>
+        </div>
+        <form class="suggest" novalidate>
+          <label for="book">Suggest me a book</label>
+          <input id="book" name="book" type="text" autocomplete="off" required />
+          <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap" />
+          <button type="submit">Send</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </body>
 </html>
