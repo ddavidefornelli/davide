@@ -54,6 +54,9 @@ export const projects = [
   ["dotfiles", "linux and neovim configs. i use arch btw.", "https://github.com/ddavidefornelli/dotfiles"],
 ];
 
+// The three shown on the home page, by name, in this order.
+export const selected = ["prune", "blockshift", "walter"];
+
 // Work and study. [place, role, years, href]
 export const work = [
   ["Deloitte", "Full Stack Developer", "2026", "https://www.deloitte.com/it"],

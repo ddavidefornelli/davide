@@ -1,6 +1,11 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { background: #fff; color: #000; -webkit-text-size-adjust: 100%; }
+/* The landing screen ends above the fold so the "Projects" heading (at 85%
+   of the window height, 90% on phones) and the top of the first cards show:
+   proof there is more below. */
+:root { --work-top: 3rem; --peek-at: 85svh; --peek: calc(var(--peek-at) - var(--work-top)); }
+
+html { background: #f0eee6; color: #000; -webkit-text-size-adjust: 100%; }
 
 body {
   font-family: "Libre Baskerville", Baskerville, Georgia, serif;
@@ -9,7 +14,7 @@ body {
 }
 
 .page {
-  min-height: 100svh;
+  min-height: var(--peek);
   width: min(60rem, calc(100% - 3rem));
   margin-inline: auto;
   display: grid;
@@ -35,16 +40,9 @@ h1 { font-size: 2.25rem; font-weight: 400; line-height: 1.1; margin-bottom: 1rem
 
 a { color: #000; }
 
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 
-.cta {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: #000;
-  color: #fff;
-  text-decoration: none;
-}
-.cta:hover { opacity: 0.8; }
+.email a { text-decoration: none; }
 
 a:hover { opacity: 0.6; }
 
@@ -56,10 +54,11 @@ a:hover { opacity: 0.6; }
 
 @media (max-width: 799px) {
   /* Rubin on a phone: name and icons along the top edge, the painting as
-     the hero, the action at the bottom under the thumb. One screen. */
+     the hero, the action at the bottom under the thumb. One screen;
+     the projects wait below it. */
   .page {
     width: 100%;
-    height: 100svh;
+    height: var(--peek);
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-rows: auto minmax(0, 1fr) auto auto auto;
@@ -87,9 +86,10 @@ a:hover { opacity: 0.6; }
   .about { grid-area: about; font-size: 0.875rem; margin: 0 0 0.75rem; }
   .ran { grid-area: ran; font-size: 0.875rem; margin: 0 0 1.25rem; }
 
-  /* one row: Email me is the solid button, nearest the thumb */
-  .actions { grid-area: actions; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .cta, .secondary {
+  /* the address as plain text, the résumé button under it */
+  .actions { grid-area: actions; display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  .email { text-align: center; font-size: 0.875rem; }
+  .secondary {
     display: block;
     padding: 0.95rem 0.5rem;
     text-align: center;
@@ -98,7 +98,47 @@ a:hover { opacity: 0.6; }
     white-space: nowrap;
     font-size: 0.875rem;
   }
-  .cta { order: 2; }
+}
+
+/* ── below the landing screen: the waves and the selected projects ── */
+
+.work {
+  width: min(60rem, calc(100% - 3rem));
+  margin-inline: auto;
+  padding: var(--work-top) 0 5rem;
+}
+.work h2 { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+/* the screen above's two columns, mirrored: the waves (as wide as the
+   painting) start on the text's left edge, the cards end on the painting's
+   right edge; top and bottom edges level */
+.work-grid { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 4rem; }
+/* the entries spread down the column: the first under the heading, the last
+   ending level with the bottom of the waves */
+.picks { display: flex; flex-direction: column; }
+.projects { flex: 1; list-style: none; display: grid; align-content: space-between; gap: 1.5rem; }
+/* the waves fill their column, as tall as the three cards beside them;
+   on phones they come first, above the cards */
+.waves { position: relative; min-height: 20rem; }
+.waves canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.projects li { display: flex; }
+/* no boxes, no hover: printed entries on the page. The name is underlined,
+   like every other link, so it still reads as one. */
+.card {
+  flex: 1;
+  display: block;
+  text-decoration: none;
+}
+a.card:hover { opacity: 1; }
+.card h3 { font-size: 1rem; font-weight: 400; margin-bottom: 0.35rem; }
+a.card h3 { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+.card p { font-size: 0.875rem; }
+
+@media (max-width: 799px) {
+  :root { --work-top: 1.25rem; --peek-at: 90svh; }
+  .work { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+  .work-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .waves { min-height: 0; aspect-ratio: 1; }
+  .projects { gap: 1.25rem; }
 }
 
 :focus-visible { outline: 2px solid #000; outline-offset: 3px; }
